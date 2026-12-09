@@ -23,7 +23,7 @@
     const boxes = [];
     d.screens.forEach((s) => {
       const vid = !!s.video, box = document.createElement('div'), im = vid ? document.createElement('video') : new Image();
-      if (vid) { im.muted = true; im.loop = true; im.playsInline = true; im.preload = 'auto'; im.src = 'mv/' + s.video; } else { im.src = 'mv/' + s.img; im.decoding = 'async'; }
+      if (vid) { im.muted = true; im.loop = true; im.playsInline = true; im.preload = 'metadata'; im.src = 'mv/' + s.video; } else { im.src = 'mv/' + s.img; im.decoding = 'async'; }
       const ready = () => {
         const w = vid ? im.videoWidth : im.naturalWidth, h = w / s.aspect, sh = SHAPE[s.shape || ((s.img || s.video).includes('phone') ? 'phone' : 'full')], u = w / sh.sw;
         box.style.cssText = `position:absolute;left:0;top:0;width:${w}px;height:${h}px;overflow:hidden;border-radius:${sh.r * u}px;transform-origin:0 0;background:#000;transform:${mat(s.corners.map(([x, y]) => [x * k, y * k]), w, h)}`;
